@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ramasivamurugan — Resume</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* ========== ATS-FRIENDLY RESUME STYLES ========== */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @page {
+            size: A4;
+            margin: 0;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+            font-size: 10.5pt;
+            line-height: 1.55;
+            color: #1a1a2e;
+            background: #fff;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        .resume {
+            max-width: 210mm;
+            min-height: 297mm;
+            margin: 0 auto;
+            padding: 36px 44px;
+            background: #fff;
+        }
+
+        /* ---- HEADER ---- */
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 2.5px solid #6c5ce7;
+        }
+
+        .header h1 {
+            font-size: 26pt;
+            font-weight: 800;
+            color: #1a1a2e;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+        }
+
+        .header .subtitle {
+            font-size: 11pt;
+            font-weight: 600;
+            color: #6c5ce7;
+            letter-spacing: 0.5px;
+            margin-bottom: 10px;
+        }
+
+        .contact-row {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 6px 20px;
+            font-size: 9.5pt;
+            color: #4a4a6a;
+        }
+
+        .contact-row a {
+            color: #4a4a6a;
+            text-decoration: none;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .contact-item .icon {
+            font-weight: 700;
+            color: #6c5ce7;
+            font-size: 9pt;
+        }
+
+        /* ---- SECTION ---- */
+        .section {
+            margin-bottom: 18px;
+        }
+
+        .section-title {
+            font-size: 12pt;
+            font-weight: 800;
+            color: #1a1a2e;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            padding-bottom: 5px;
+            border-bottom: 1.5px solid #e0dff5;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-title .accent-bar {
+            display: inline-block;
+            width: 4px;
+            height: 16px;
+            background: #6c5ce7;
+            border-radius: 2px;
+        }
+
+        /* ---- OBJECTIVE ---- */
+        .objective-text {
+            font-size: 10.5pt;
+            color: #333;
+            line-height: 1.65;
+        }
+
+        /* ---- EDUCATION ---- */
+        .edu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 6px;
+        }
+
+        .edu-main h3 {
+            font-size: 11pt;
+            font-weight: 700;
+            color: #1a1a2e;
+        }
+
+        .edu-main p {
+            font-size: 10pt;
+            color: #4a4a6a;
+        }
+
+        .edu-date {
+            font-size: 9.5pt;
+            font-weight: 600;
+            color: #6c5ce7;
+            white-space: nowrap;
+            text-align: right;
+        }
+
+        .edu-status {
+            display: inline-block;
+            padding: 2px 10px;
+            background: #f0eeff;
+            color: #6c5ce7;
+            font-size: 8pt;
+            font-weight: 700;
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 3px;
+        }
+
+        /* ---- SKILLS ---- */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px 32px;
+        }
+
+        .skill-group h4 {
+            font-size: 10pt;
+            font-weight: 700;
+            color: #6c5ce7;
+            margin-bottom: 4px;
+        }
+
+        .skill-group ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .skill-group li {
+            font-size: 10pt;
+            color: #333;
+            padding: 2px 0;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .skill-group li::before {
+            content: '▸';
+            color: #6c5ce7;
+            font-size: 9pt;
+        }
+
+        .learning-tag {
+            font-size: 7.5pt;
+            font-weight: 600;
+            color: #00a99d;
+            background: #e6faf8;
+            padding: 1px 7px;
+            border-radius: 3px;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .comfortable-tag {
+            font-size: 7.5pt;
+            font-weight: 600;
+            color: #6c5ce7;
+            background: #f0eeff;
+            padding: 1px 7px;
+            border-radius: 3px;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        /* ---- PROJECTS ---- */
+        .project-item {
+            margin-bottom: 12px;
+        }
+
+        .project-item h3 {
+            font-size: 11pt;
+            font-weight: 700;
+            color: #1a1a2e;
+        }
+
+        .project-item .tech-stack {
+            font-size: 9pt;
+            color: #6c5ce7;
+            font-weight: 600;
+            margin-bottom: 3px;
+        }
+
+        .project-item p {
+            font-size: 10pt;
+            color: #4a4a6a;
+            line-height: 1.55;
+        }
+
+        /* ---- CERTIFICATIONS / EXPERIENCE / ACHIEVEMENTS ---- */
+        .placeholder-text {
+            font-size: 10pt;
+            color: #8a8aaa;
+            font-style: italic;
+            padding: 6px 0;
+        }
+
+        /* ---- FOOTER ---- */
+        .resume-footer {
+            margin-top: 24px;
+            padding-top: 12px;
+            border-top: 1px solid #e0dff5;
+            text-align: center;
+            font-size: 8.5pt;
+            color: #aaa;
+        }
+
+        /* ---- PRINT BUTTON (hidden on print) ---- */
+        .print-actions {
+            text-align: center;
+            padding: 20px;
+            background: #f8f8fc;
+        }
+
+        .print-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 32px;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            background: linear-gradient(135deg, #6c5ce7, #a855f7);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 16px rgba(108, 92, 231, 0.3);
+        }
+
+        .print-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 24px rgba(108, 92, 231, 0.4);
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-left: 16px;
+            padding: 12px 32px;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            color: #6c5ce7;
+            text-decoration: none;
+            border: 2px solid #6c5ce7;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .back-link:hover {
+            background: #6c5ce7;
+            color: #fff;
+        }
+
+        @media print {
+            .print-actions {
+                display: none !important;
+            }
+            body {
+                background: #fff;
+            }
+            .resume {
+                padding: 28px 36px;
+                box-shadow: none;
+            }
+        }
+
+        @media screen {
+            .resume {
+                box-shadow: 0 4px 30px rgba(0,0,0,0.1);
+                margin: 20px auto;
+                border-radius: 4px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="print-actions">
+        <button class="print-btn" onclick="window.print()">📄 Save as PDF / Print</button>
+        <a href="index.html" class="back-link">← Back to Portfolio</a>
+    </div>
+
+    <div class="resume">
+        <!-- Header -->
+        <header class="header">
+            <h1>Ramasivamurugan</h1>
+            <p class="subtitle">B.E. Computer Science & Engineering (Cyber Security) — 3rd Year Student</p>
+            <div class="contact-row">
+                <span class="contact-item">
+                    <span class="icon">✉</span>
+                    <a href="mailto:ramasivamurugan76@gmail.com">ramasivamurugan76@gmail.com</a>
+                </span>
+                <span class="contact-item">
+                    <span class="icon">☎</span>
+                    <span>+91 74188 37739</span>
+                </span>
+                <span class="contact-item">
+                    <span class="icon">🔗</span>
+                    <a href="https://www.linkedin.com/in/ramasivamurugan-h-91843a422" target="_blank">LinkedIn</a>
+                </span>
+                <span class="contact-item">
+                    <span class="icon">🐙</span>
+                    <a href="https://github.com/" target="_blank">GitHub</a>
+                </span>
+                <span class="contact-item">
+                    <span class="icon">📍</span>
+                    <span>India</span>
+                </span>
+            </div>
+        </header>
+
+        <!-- Objective -->
+        <section class="section">
+            <h2 class="section-title"><span class="accent-bar"></span> Objective</h2>
+            <p class="objective-text">
+                A passionate and dedicated Computer Science student specializing in Cyber Security, currently in my 3rd year of B.E. Computer Science and Engineering. Eager to apply my growing knowledge of web development, programming, and cybersecurity fundamentals to real-world challenges. Actively seeking internship opportunities to gain hands-on industry experience, contribute to meaningful projects, and continuously expand my technical skill set in a professional environment.
+            </p>
+        </section>
+
+        <!-- Education -->
+        <section class="section">
+            <h2 class="section-title"><span class="accent-bar"></span> Education</h2>
+            <div class="edu-item">
+                <div class="edu-main">
+                    <h3>B.E. Computer Science and Engineering (Cyber Security)</h3>
+                    <p>3rd Year — Currently Pursuing</p>
+                    <span class="edu-status">Currently Pursuing</span>
+                </div>
+                <div class="edu-date">
+                    2023 — Present
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills -->
+        <section class="section">
+            <h2 class="section-title"><span class="accent-bar"></span> Technical Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-group">
+                    <h4>Programming</h4>
+                    <ul>
+                        <li>HTML <span class="learning-tag">Learning</span></li>
+                        <li>CSS <span class="learning-tag">Learning</span></li>
+                        <li>Python <span class="learning-tag">Learning</span></li>
+                    </ul>
+                </div>
+                <div class="skill-group">
+                    <h4>Cyber Security</h4>
+                    <ul>
+                        <li>Networking Fundamentals <span class="learning-tag">Learning</span></li>
+                        <li>Linux Basics <span class="learning-tag">Learning</span></li>
+                        <li>Ethical Hacking Concepts <span class="learning-tag">Learning</span></li>
+                    </ul>
+                </div>
+                <div class="skill-group">
+                    <h4>Tools & Platforms</h4>
+                    <ul>
+                        <li>VS Code <span class="comfortable-tag">Comfortable</span></li>
+                        <li>Git <span class="learning-tag">Learning</span></li>
+                        <li>GitHub <span class="learning-tag">Learning</span></li>
+                        <li>AI Website Creator <span class="comfortable-tag">Comfortable</span></li>
+                    </ul>
+                </div>
+                <div class="skill-group">
+                    <h4>Soft Skills</h4>
+                    <ul>
+                        <li>Problem Solving</li>
+                        <li>Continuous Learning</li>
+                        <li>Team Collaboration</li>
+                        <li>Time Management</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects -->
+        <section class="section">
+            <h2 class="section-title"><span class="accent-bar"></span> Projects</h2>
+            <div class="project-item">
+                <h3>College Student Dashboard</h3>
+                <p class="tech-stack">HTML · CSS</p>
+                <p>A comprehensive dashboard designed for college students to manage academic tasks, track attendance, and organize schedules efficiently.</p>
+            </div>
+            <div class="project-item">
+                <h3>Personal Portfolio Website</h3>
+                <p class="tech-stack">HTML · CSS · JavaScript</p>
+                <p>A modern, responsive personal portfolio website with premium UI, glassmorphism effects, dark/light theme, and smooth animations to showcase skills and projects.</p>
+            </div>
+            <div class="project-item">
+                <h3>More Projects Coming Soon</h3>
+                <p class="placeholder-text">Additional projects will be added as I continue learning and building.</p>
+            </div>
+        </section>
+
+        <!-- Certifications -->
+        <section class="section">
+            <h2 class="section-title"><span class="accent-bar"></span> Certifications</h2>
+            <p class="placeholder-text">Certifications will be added as they are earned. Currently pursuing relevant courses in cybersecurity and web development.</p>
+        </section>
+
+        <!-- Experience -->
+        <section class="section">
+            <h2 class="section-title"><span class="accent-bar"></span> Experience</h2>
+            <p class="placeholder-text">Currently seeking internship opportunities in web development, cybersecurity, or software engineering to gain hands-on industry experience.</p>
+        </section>
+
+        <!-- Achievements -->
+        <section class="section">
+            <h2 class="section-title"><span class="accent-bar"></span> Achievements</h2>
+            <p class="placeholder-text">Achievements will be added as I continue my learning journey and accomplish milestones.</p>
+        </section>
+
+        <!-- Footer -->
+        <div class="resume-footer">
+            <p>Resume of Ramasivamurugan &bull; Last updated July 2026</p>
+        </div>
+    </div>
+
+</body>
+</html>

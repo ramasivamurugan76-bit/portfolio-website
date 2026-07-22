@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfolio of Ramasivamurugan H — B.E. Computer Science & Engineering (Cyber Security) student, aspiring full-stack web developer, and cybersecurity enthusiast.">
+    <meta name="keywords" content="Ramasivamurugan H, portfolio, computer science, cyber security, web developer, student">
+    <meta name="author" content="Ramasivamurugan H">
+    <meta name="theme-color" content="#0a0a1a">
+    <title>Ramasivamurugan H | Portfolio</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loader" class="loader">
+        <div class="loader-content">
+            <div class="loader-ring"></div>
+            <div class="loader-ring"></div>
+            <div class="loader-ring"></div>
+            <p class="loader-text">Loading<span class="loader-dots"></span></p>
+        </div>
+    </div>
+
+    <!-- Scroll Progress Bar -->
+    <div id="scroll-progress" class="scroll-progress"></div>
+
+    <!-- Floating Particles Canvas -->
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- Custom Cursor -->
+    <div id="cursor-dot" class="cursor-dot"></div>
+    <div id="cursor-outline" class="cursor-outline"></div>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="navbar">
+        <div class="nav-container">
+            <a href="#hero" class="nav-logo">
+                <span class="logo-bracket">&lt;</span>
+                <span class="logo-name">Rama</span>
+                <span class="logo-bracket">/&gt;</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#hero" class="nav-link active" data-section="hero">Home</a></li>
+                <li><a href="#about" class="nav-link" data-section="about">About</a></li>
+                <li><a href="#skills" class="nav-link" data-section="skills">Skills</a></li>
+                <li><a href="#projects" class="nav-link" data-section="projects">Projects</a></li>
+                <li><a href="#education" class="nav-link" data-section="education">Education</a></li>
+                <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
+                    <i data-lucide="moon" class="theme-icon moon-icon"></i>
+                    <i data-lucide="sun" class="theme-icon sun-icon"></i>
+                </button>
+                <button id="mobile-toggle" class="mobile-toggle" aria-label="Toggle menu">
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="mobile-menu">
+        <ul class="mobile-nav-links">
+            <li><a href="#hero" class="mobile-nav-link" data-section="hero">Home</a></li>
+            <li><a href="#about" class="mobile-nav-link" data-section="about">About</a></li>
+            <li><a href="#skills" class="mobile-nav-link" data-section="skills">Skills</a></li>
+            <li><a href="#projects" class="mobile-nav-link" data-section="projects">Projects</a></li>
+            <li><a href="#education" class="mobile-nav-link" data-section="education">Education</a></li>
+            <li><a href="#contact" class="mobile-nav-link" data-section="contact">Contact</a></li>
+        </ul>
+    </div>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="hero-section">
+            <div class="hero-container">
+                <div class="hero-content">
+                    <div class="hero-badge reveal-up">
+                        <i data-lucide="shield-check"></i>
+                        <span>Available for Internships</span>
+                    </div>
+                    <h1 class="hero-greeting reveal-up">Hello, I'm</h1>
+                    <h2 class="hero-name reveal-up">
+                        <span class="name-gradient">Ramasivamurugan</span>
+                    </h2>
+                    <div class="hero-typing reveal-up">
+                        <span class="typing-prefix">I am </span>
+                        <span id="typing-text" class="typing-text"></span>
+                        <span class="typing-cursor">|</span>
+                    </div>
+                    <p class="hero-description reveal-up">
+                        A passionate 3rd-year B.E. Computer Science & Engineering (Cyber Security) student, 
+                        building real-world projects and constantly learning to become a skilled full-stack 
+                        developer and cybersecurity professional.
+                    </p>
+                    <div class="hero-buttons reveal-up">
+                        <a href="#projects" class="btn btn-primary">
+                            <i data-lucide="folder-open"></i>
+                            <span>View Projects</span>
+                        </a>
+                        <a href="resume.html" id="download-resume-btn" class="btn btn-secondary">
+                            <i data-lucide="download"></i>
+                            <span>Download Resume</span>
+                        </a>
+                    </div>
+                    <div class="hero-stats reveal-up">
+                        <div class="stat-item">
+                            <span class="stat-number" data-target="3">0</span><span class="stat-suffix">rd</span>
+                            <span class="stat-label">Year Student</span>
+                        </div>
+                        <div class="stat-divider"></div>
+                        <div class="stat-item">
+                            <span class="stat-number" data-target="5">0</span><span class="stat-suffix">+</span>
+                            <span class="stat-label">Technologies</span>
+                        </div>
+                        <div class="stat-divider"></div>
+                        <div class="stat-item">
+                            <span class="stat-number" data-target="3">0</span><span class="stat-suffix">+</span>
+                            <span class="stat-label">Projects</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-visual reveal-right">
+                    <div class="profile-frame">
+                        <div class="profile-glow"></div>
+                        <div class="profile-ring"></div>
+                        <div class="profile-image">
+                            <div class="profile-placeholder">
+                                <i data-lucide="user"></i>
+                                <span>Profile Photo</span>
+                            </div>
+                        </div>
+                        <div class="profile-orbit">
+                            <div class="orbit-dot" style="--delay: 0s;"><i data-lucide="shield"></i></div>
+                            <div class="orbit-dot" style="--delay: 1.5s;"><i data-lucide="code-2"></i></div>
+                            <div class="orbit-dot" style="--delay: 3s;"><i data-lucide="globe"></i></div>
+                            <div class="orbit-dot" style="--delay: 4.5s;"><i data-lucide="terminal"></i></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-scroll-indicator">
+                <a href="#about" class="scroll-arrow">
+                    <i data-lucide="chevrons-down"></i>
+                </a>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section about-section">
+            <div class="container">
+                <div class="section-header reveal-up">
+                    <span class="section-tag"><i data-lucide="user"></i> Introduction</span>
+                    <h2 class="section-title">About <span class="text-gradient">Me</span></h2>
+                    <p class="section-subtitle">Get to know me and my journey in tech</p>
+                </div>
+                <div class="about-grid">
+                    <div class="about-image-col reveal-left">
+                        <div class="about-image-wrapper">
+                            <div class="about-image-frame">
+                                <div class="about-placeholder">
+                                    <i data-lucide="code-2"></i>
+                                </div>
+                            </div>
+                            <div class="about-experience-badge">
+                                <span class="badge-number">3rd</span>
+                                <span class="badge-text">Year<br>Student</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="about-content-col reveal-right">
+                        <div class="about-text">
+                            <p>
+                                I am <strong>Ramasivamurugan H</strong>, currently pursuing my 3rd year 
+                                <strong>B.E. Computer Science and Engineering (Cyber Security)</strong>. 
+                                I am deeply passionate about technology, cybersecurity, web development, 
+                                and solving real-world problems through code.
+                            </p>
+                            <p>
+                                I enjoy learning new technologies and continuously improving my skills. 
+                                Every day is an opportunity to grow, and I believe in the power of 
+                                consistent effort and curiosity. I am currently building projects while 
+                                expanding my technical knowledge across multiple domains.
+                            </p>
+                            <p>
+                                My goal is to become a skilled <strong>Full-Stack Web Developer</strong> 
+                                and <strong>Cyber Security Professional</strong>, contributing to a safer 
+                                and more connected digital world.
+                            </p>
+                        </div>
+                        <div class="about-info-cards">
+                            <div class="info-card">
+                                <i data-lucide="graduation-cap"></i>
+                                <div>
+                                    <span class="info-label">Degree</span>
+                                    <span class="info-value">B.E. CSE (Cyber Security)</span>
+                                </div>
+                            </div>
+                            <div class="info-card">
+                                <i data-lucide="calendar"></i>
+                                <div>
+                                    <span class="info-label">Year</span>
+                                    <span class="info-value">3rd Year (Currently Pursuing)</span>
+                                </div>
+                            </div>
+                            <div class="info-card">
+                                <i data-lucide="target"></i>
+                                <div>
+                                    <span class="info-label">Goal</span>
+                                    <span class="info-value">Full-Stack Dev & Cyber Security</span>
+                                </div>
+                            </div>
+                            <div class="info-card">
+                                <i data-lucide="map-pin"></i>
+                                <div>
+                                    <span class="info-label">Status</span>
+                                    <span class="info-value">Open for Internships</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="section skills-section">
+            <div class="container">
+                <div class="section-header reveal-up">
+                    <span class="section-tag"><i data-lucide="cpu"></i> My Arsenal</span>
+                    <h2 class="section-title">Skills & <span class="text-gradient">Technologies</span></h2>
+                    <p class="section-subtitle">Technologies I'm currently learning and working with</p>
+                </div>
+
+                <div class="skills-categories">
+                    <!-- Programming -->
+                    <div class="skill-category reveal-up">
+                        <div class="category-header">
+                            <div class="category-icon programming-icon">
+                                <i data-lucide="code-2"></i>
+                            </div>
+                            <h3 class="category-title">Programming</h3>
+                        </div>
+                        <div class="skills-grid">
+                            <div class="skill-card">
+                                <div class="skill-icon-wrapper">
+                                    <span class="skill-emoji">🌐</span>
+                                </div>
+                                <h4 class="skill-name">HTML</h4>
+                                <span class="skill-badge learning">
+                                    <i data-lucide="loader"></i> Currently Learning
+                                </span>
+                                <div class="skill-progress">
+                                    <div class="skill-progress-bar" data-width="35"></div>
+                                </div>
+                            </div>
+                            <div class="skill-card">
+                                <div class="skill-icon-wrapper">
+                                    <span class="skill-emoji">🎨</span>
+                                </div>
+                                <h4 class="skill-name">CSS</h4>
+                                <span class="skill-badge learning">
+                                    <i data-lucide="loader"></i> Currently Learning
+                                </span>
+                                <div class="skill-progress">
+                                    <div class="skill-progress-bar" data-width="30"></div>
+                                </div>
+                            </div>
+
+                            <div class="skill-card">
+                                <div class="skill-icon-wrapper">
+                                    <span class="skill-emoji">🐍</span>
+                                </div>
+                                <h4 class="skill-name">Python</h4>
+                                <span class="skill-badge learning">
+                                    <i data-lucide="loader"></i> Currently Learning
+                                </span>
+                                <div class="skill-progress">
+                                    <div class="skill-progress-bar" data-width="30"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cyber Security -->
+                    <div class="skill-category reveal-up">
+                        <div class="category-header">
+                            <div class="category-icon security-icon">
+                                <i data-lucide="shield"></i>
+                            </div>
+                            <h3 class="category-title">Cyber Security</h3>
+                        </div>
+                        <div class="skills-grid">
+                            <div class="skill-card">
+                                <div class="skill-icon-wrapper">
+                                    <span class="skill-emoji">🌐</span>
+                                </div>
+                                <h4 class="skill-name">Networking Fundamentals</h4>
+                                <span class="skill-badge learning">
+                                    <i data-lucide="loader"></i> Currently Learning
+                                </span>
+                                <div class="skill-progress">
+                                    <div class="skill-progress-bar" data-width="30"></div>
+                                </div>
+                            </div>
+                            <div class="skill-card">
+                                <div class="skill-icon-wrapper">
+                                    <span class="skill-emoji">🐧</span>
+                                </div>
+                                <h4 class="skill-name">Linux Basics</h4>
+                                <span class="skill-badge learning">
+                                    <i data-lucide="loader"></i> Currently Learning
+                                </span>
+                                <div class="skill-progress">
+                                    <div class="skill-progress-bar" data-width="25"></div>
+                                </div>
+                            </div>
+                            <div class="skill-card">
+                                <div class="skill-icon-wrapper">
+                                    <span class="skill-emoji">🔐</span>
+                                </div>
+                                <h4 class="skill-name">Ethical Hacking</h4>
+                                <span class="skill-badge learning">
+                                    <i data-lucide="loader"></i> Currently Learning
+                                </span>
+                                <div class="skill-progress">
+                                    <div class="skill-progress-bar" data-width="20"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tools -->
+                    <div class="skill-category reveal-up">
+                        <div class="category-header">
+                            <div class="category-icon tools-icon">
+                                <i data-lucide="wrench"></i>
+                            </div>
+                            <h3 class="category-title">Tools</h3>
+                        </div>
+                        <div class="skills-grid">
+                            <div class="skill-card">
+                                <div class="skill-icon-wrapper">
+                                    <span class="skill-emoji">📦</span>
+                                </div>
+                                <h4 class="skill-name">Git</h4>
+                                <span class="skill-badge learning">
+                                    <i data-lucide="loader"></i> Currently Learning
+                                </span>
+                                <div class="skill-progress">
+                                    <div class="skill-progress-bar" data-width="25"></div>
+                                </div>
+                            </div>
+                            <div class="skill-card">
+                                <div class="skill-icon-wrapper">
+                                    <span class="skill-emoji">🐙</span>
+                                </div>
+                                <h4 class="skill-name">GitHub</h4>
+                                <span class="skill-badge learning">
+                                    <i data-lucide="loader"></i> Currently Learning
+                                </span>
+                                <div class="skill-progress">
+                                    <div class="skill-progress-bar" data-width="30"></div>
+                                </div>
+                            </div>
+                            <div class="skill-card">
+                                <div class="skill-icon-wrapper">
+                                    <span class="skill-emoji">💻</span>
+                                </div>
+                                <h4 class="skill-name">VS Code</h4>
+                                <span class="skill-badge proficient">
+                                    <i data-lucide="check-circle"></i> Comfortable
+                                </span>
+                                <div class="skill-progress">
+                                    <div class="skill-progress-bar" data-width="60"></div>
+                                </div>
+                            </div>
+                            <div class="skill-card">
+                                <div class="skill-icon-wrapper">
+                                    <span class="skill-emoji">🤖</span>
+                                </div>
+                                <h4 class="skill-name">AI Website Creator</h4>
+                                <span class="skill-badge proficient">
+                                    <i data-lucide="check-circle"></i> Comfortable
+                                </span>
+                                <div class="skill-progress">
+                                    <div class="skill-progress-bar" data-width="55"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="section projects-section">
+            <div class="container">
+                <div class="section-header reveal-up">
+                    <span class="section-tag"><i data-lucide="layers"></i> Portfolio</span>
+                    <h2 class="section-title">My <span class="text-gradient">Projects</span></h2>
+                    <p class="section-subtitle">Things I've built while learning and growing</p>
+                </div>
+                <div class="projects-grid">
+                    <!-- Project 1 -->
+                    <div class="project-card reveal-up">
+                        <div class="project-image">
+                            <div class="project-placeholder">
+                                <i data-lucide="layout-dashboard"></i>
+                            </div>
+                            <div class="project-overlay">
+                                <a href="#" class="project-link" title="View on GitHub">
+                                    <i data-lucide="github"></i>
+                                </a>
+                                <a href="#" class="project-link" title="Live Demo">
+                                    <i data-lucide="external-link"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <div class="project-tags">
+                                <span class="project-tag">HTML</span>
+                                <span class="project-tag">CSS</span>
+                                <span class="project-tag">JavaScript</span>
+                            </div>
+                            <h3 class="project-title">College Student Dashboard</h3>
+                            <p class="project-description">
+                                A comprehensive dashboard designed for college students to manage 
+                                their academic tasks, track attendance, and organize schedules efficiently.
+                            </p>
+                            <div class="project-footer">
+                                <a href="#" class="btn btn-sm btn-outline">
+                                    <i data-lucide="github"></i> GitHub
+                                </a>
+                                <a href="#" class="btn btn-sm btn-primary">
+                                    <i data-lucide="external-link"></i> Live Demo
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 2 -->
+                    <div class="project-card reveal-up">
+                        <div class="project-image">
+                            <div class="project-placeholder">
+                                <i data-lucide="globe"></i>
+                            </div>
+                            <div class="project-overlay">
+                                <a href="#" class="project-link" title="View on GitHub">
+                                    <i data-lucide="github"></i>
+                                </a>
+                                <a href="#" class="project-link" title="Live Demo">
+                                    <i data-lucide="external-link"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <div class="project-tags">
+                                <span class="project-tag">HTML</span>
+                                <span class="project-tag">CSS</span>
+                                <span class="project-tag">JavaScript</span>
+                            </div>
+                            <h3 class="project-title">Portfolio Website</h3>
+                            <p class="project-description">
+                                A modern, responsive personal portfolio website showcasing my skills, 
+                                projects, and journey as a computer science student.
+                            </p>
+                            <div class="project-footer">
+                                <a href="#" class="btn btn-sm btn-outline">
+                                    <i data-lucide="github"></i> GitHub
+                                </a>
+                                <a href="#" class="btn btn-sm btn-primary">
+                                    <i data-lucide="external-link"></i> Live Demo
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 3 -->
+                    <div class="project-card coming-soon reveal-up">
+                        <div class="project-image">
+                            <div class="project-placeholder coming-soon-placeholder">
+                                <i data-lucide="rocket"></i>
+                                <span>Coming Soon</span>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <div class="project-tags">
+                                <span class="project-tag">TBD</span>
+                            </div>
+                            <h3 class="project-title">Coming Soon</h3>
+                            <p class="project-description">
+                                Exciting new project in the works! Stay tuned as I continue to learn 
+                                and build more impactful projects.
+                            </p>
+                            <div class="project-footer">
+                                <span class="coming-soon-badge">
+                                    <i data-lucide="clock"></i> In Progress
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Education & Timeline Section -->
+        <section id="education" class="section education-section">
+            <div class="container">
+                <div class="section-header reveal-up">
+                    <span class="section-tag"><i data-lucide="graduation-cap"></i> Education</span>
+                    <h2 class="section-title">My <span class="text-gradient">Journey</span></h2>
+                    <p class="section-subtitle">Education, certifications, experience, and achievements</p>
+                </div>
+
+                <!-- Education Timeline -->
+                <div class="timeline reveal-up">
+                    <div class="timeline-line"></div>
+                    <div class="timeline-item active">
+                        <div class="timeline-dot">
+                            <div class="dot-pulse"></div>
+                        </div>
+                        <div class="timeline-content glass-card">
+                            <span class="timeline-badge current">Currently Pursuing</span>
+                            <h3 class="timeline-title">B.E. Computer Science and Engineering</h3>
+                            <h4 class="timeline-subtitle">(Cyber Security)</h4>
+                            <p class="timeline-year">3rd Year — 2023 – Present</p>
+                            <p class="timeline-description">
+                                Currently in my 3rd year, focusing on cybersecurity fundamentals, 
+                                programming, and web development while building practical projects.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Certificates -->
+                <div class="sub-section reveal-up">
+                    <div class="sub-section-header">
+                        <i data-lucide="award"></i>
+                        <h3>Certifications</h3>
+                    </div>
+                    <div class="placeholder-cards-grid">
+                        <div class="placeholder-card glass-card">
+                            <div class="placeholder-icon">
+                                <i data-lucide="award"></i>
+                            </div>
+                            <p>More Certifications Coming Soon</p>
+                            <span class="placeholder-badge">
+                                <i data-lucide="clock"></i> In Progress
+                            </span>
+                        </div>
+                        <div class="placeholder-card glass-card">
+                            <div class="placeholder-icon">
+                                <i data-lucide="file-badge"></i>
+                            </div>
+                            <p>Cyber Security Certification</p>
+                            <span class="placeholder-badge">
+                                <i data-lucide="clock"></i> Planned
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Experience -->
+                <div class="sub-section reveal-up">
+                    <div class="sub-section-header">
+                        <i data-lucide="briefcase"></i>
+                        <h3>Experience</h3>
+                    </div>
+                    <div class="experience-card glass-card">
+                        <div class="experience-icon">
+                            <i data-lucide="search"></i>
+                        </div>
+                        <div class="experience-content">
+                            <h4>Currently Looking for Internship Opportunities</h4>
+                            <p>Actively seeking internship roles in web development, 
+                               cybersecurity, or software engineering to gain hands-on 
+                               industry experience.</p>
+                        </div>
+                        <div class="experience-status">
+                            <span class="status-dot open"></span>
+                            <span>Open to Opportunities</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Achievements -->
+                <div class="sub-section reveal-up">
+                    <div class="sub-section-header">
+                        <i data-lucide="trophy"></i>
+                        <h3>Achievements</h3>
+                    </div>
+                    <div class="achievement-card glass-card">
+                        <div class="achievement-icon">
+                            <i data-lucide="sparkles"></i>
+                        </div>
+                        <p>More achievements will be added as I continue my learning journey.</p>
+                        <div class="achievement-footer">
+                            <span class="achievement-motto">
+                                <i data-lucide="flame"></i> The journey has just begun
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section contact-section">
+            <div class="container">
+                <div class="section-header reveal-up">
+                    <span class="section-tag"><i data-lucide="mail"></i> Get in Touch</span>
+                    <h2 class="section-title">Contact <span class="text-gradient">Me</span></h2>
+                    <p class="section-subtitle">Have a question or want to work together?</p>
+                </div>
+                <div class="contact-grid">
+                    <div class="contact-info reveal-left">
+                        <h3 class="contact-heading">Let's Connect</h3>
+                        <p class="contact-description">
+                            I'm always open to discussing new projects, learning opportunities, 
+                            internships, or just a friendly conversation about technology.
+                        </p>
+                        <div class="contact-cards">
+                            <a href="mailto:ramasivamurugan76@gmail.com" class="contact-card glass-card">
+                                <div class="contact-card-icon">
+                                    <i data-lucide="mail"></i>
+                                </div>
+                                <div class="contact-card-info">
+                                    <span class="contact-card-label">Email</span>
+                                    <span class="contact-card-value">ramasivamurugan76@gmail.com</span>
+                                </div>
+                            </a>
+                            <a href="tel:+917418837739" class="contact-card glass-card">
+                                <div class="contact-card-icon">
+                                    <i data-lucide="phone"></i>
+                                </div>
+                                <div class="contact-card-info">
+                                    <span class="contact-card-label">Phone</span>
+                                    <span class="contact-card-value">+91 74188 37739</span>
+                                </div>
+                            </a>
+                            <a href="https://github.com/" target="_blank" class="contact-card glass-card">
+                                <div class="contact-card-icon">
+                                    <i data-lucide="github"></i>
+                                </div>
+                                <div class="contact-card-info">
+                                    <span class="contact-card-label">GitHub</span>
+                                    <span class="contact-card-value">github.com/ramasivamurugan</span>
+                                </div>
+                            </a>
+                            <a href="https://www.linkedin.com/in/ramasivamurugan-h-91843a422" target="_blank" class="contact-card glass-card">
+                                <div class="contact-card-icon">
+                                    <i data-lucide="linkedin"></i>
+                                </div>
+                                <div class="contact-card-info">
+                                    <span class="contact-card-label">LinkedIn</span>
+                                    <span class="contact-card-value">linkedin.com/in/ramasivamurugan</span>
+                                </div>
+                            </a>
+                            <div class="contact-card glass-card">
+                                <div class="contact-card-icon">
+                                    <i data-lucide="map-pin"></i>
+                                </div>
+                                <div class="contact-card-info">
+                                    <span class="contact-card-label">Location</span>
+                                    <span class="contact-card-value">India</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="contact-form-wrapper reveal-right">
+                        <form id="contact-form" class="contact-form glass-card">
+                            <h3 class="form-title">Send a Message</h3>
+                            <div class="form-group">
+                                <label for="name">Full Name</label>
+                                <div class="input-wrapper">
+                                    <i data-lucide="user"></i>
+                                    <input type="text" id="name" name="name" placeholder="John Doe" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <div class="input-wrapper">
+                                    <i data-lucide="mail"></i>
+                                    <input type="email" id="email" name="email" placeholder="john@example.com" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="subject">Subject</label>
+                                <div class="input-wrapper">
+                                    <i data-lucide="message-square"></i>
+                                    <input type="text" id="subject" name="subject" placeholder="Internship Inquiry" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="message">Message</label>
+                                <div class="input-wrapper textarea-wrapper">
+                                    <i data-lucide="pen-line"></i>
+                                    <textarea id="message" name="message" placeholder="Write your message here..." rows="5" required></textarea>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-full">
+                                <i data-lucide="send"></i>
+                                <span>Send Message</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <a href="#hero" class="footer-logo">
+                        <span class="logo-bracket">&lt;</span>
+                        <span class="logo-name">Rama</span>
+                        <span class="logo-bracket">/&gt;</span>
+                    </a>
+                    <p class="footer-tagline">3rd Year B.E. CSE (Cyber Security) Student<br>Learning. Building. Growing.</p>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#hero">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#skills">Skills</a></li>
+                        <li><a href="#projects">Projects</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Connect</h4>
+                    <ul>
+                        <li><a href="https://github.com/" target="_blank">GitHub</a></li>
+                        <li><a href="https://www.linkedin.com/in/ramasivamurugan-h-91843a422" target="_blank">LinkedIn</a></li>
+                        <li><a href="mailto:ramasivamurugan76@gmail.com">Email</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-divider"></div>
+            <div class="footer-bottom">
+                <p>Designed and Developed by <strong class="text-gradient">Ramasivamurugan</strong></p>
+                <p class="footer-year">&copy; 2026 All Rights Reserved</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" class="back-to-top" aria-label="Back to top">
+        <i data-lucide="arrow-up"></i>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>
